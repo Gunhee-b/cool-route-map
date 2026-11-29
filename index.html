@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="Street-level heat digital twins of Seoul and Madrid: 3D city models, air and felt temperature, and walking routes that avoid the worst heat. Team OnEvolution, YEHS x BEST Engineering Sprint 2026." />
+    <meta name="description" content="City heat maps, 3D digital twins, cool routes and solutions for Seoul and Madrid: 3D city models, air and felt temperature, and walking routes that avoid the worst heat. Team OnEvolution, YEHS x BEST Engineering Sprint 2026." />
     <title>Heat Twin | Seoul &amp; Madrid</title>
     <!-- Font Awesome icons (free version)-->
     <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
@@ -26,6 +26,10 @@
         .timeline .timeline-image img { width: 100%; height: 100%; object-fit: cover; }
         .data-list li { margin-bottom: .45rem; }
         .footer a { text-decoration: none; }
+        .team-member { text-align: center; }
+        .team-member .avatar { width: 9rem; height: 9rem; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #e8552f, #8e1b1b); color: #fff; font: 700 2.4rem Montserrat, sans-serif; border: .5rem solid rgba(0,0,0,.1); }
+        .team-member h4 { margin-bottom: .25rem; }
     </style>
 </head>
 <body id="page-top">
@@ -39,8 +43,9 @@
             <div class="collapse navbar-collapse" id="navbarResponsive">
                 <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
                     <li class="nav-item"><a class="nav-link" href="#portfolio">Explore</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#approach">Approach</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#approach">Story</a></li>
                     <li class="nav-item"><a class="nav-link" href="#findings">Findings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
                     <li class="nav-item"><a class="nav-link" href="#data">Data</a></li>
                 </ul>
             </div>
@@ -63,9 +68,21 @@
         <div class="container">
             <div class="text-center">
                 <h2 class="section-heading text-uppercase">Explore</h2>
-                <h3 class="section-subheading text-muted">Two ways into the same question: where is it hottest, and how do we walk around it?</h3>
+                <h3 class="section-subheading text-muted">Where is it hottest, why, what would fix it, and how do people avoid it today?</h3>
             </div>
-            <div class="row">
+            <div class="row justify-content-center">
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="portfolio-item">
+                        <a class="portfolio-link" href="/heat-map/">
+                            <div class="portfolio-hover"><div class="portfolio-hover-content"><i class="fas fa-layer-group fa-3x"></i></div></div>
+                            <img class="img-fluid" src="assets/img/heat-map.jpg" alt="City-scale heat map of Seoul from satellite data and a machine-learning model" />
+                        </a>
+                        <div class="portfolio-caption">
+                            <div class="portfolio-caption-heading">City Heat Map</div>
+                            <div class="portfolio-caption-subheading text-muted">6 districts &middot; satellite + ML &middot; SHAP</div>
+                        </div>
+                    </div>
+                </div>
                 <div class="col-lg-4 col-sm-6 mb-4">
                     <div class="portfolio-item">
                         <a class="portfolio-link" href="/twin/seoul/">
@@ -102,46 +119,51 @@
                         </div>
                     </div>
                 </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="portfolio-item">
+                        <a class="portfolio-link" href="/solutions/">
+                            <div class="portfolio-hover"><div class="portfolio-hover-content"><i class="fas fa-lightbulb fa-3x"></i></div></div>
+                            <img class="img-fluid" src="assets/img/solutions.jpg" alt="Tree shade and cool routes in the Seoul twin" />
+                        </a>
+                        <div class="portfolio-caption">
+                            <div class="portfolio-caption-heading">Solutions</div>
+                            <div class="portfolio-caption-subheading text-muted">Heat causes &middot; canopies, trees &middot; social policy</div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <p class="text-center text-muted mt-2">Compare both cities side by side on the <a href="/twin/">digital twin overview</a>.</p>
         </div>
     </section>
 
-    <!-- Approach-->
+    <!-- Story-->
     <section class="page-section" id="approach">
         <div class="container">
             <div class="text-center">
-                <h2 class="section-heading text-uppercase">Approach</h2>
-                <h3 class="section-subheading text-muted">Three engineering parts, one pipeline from open data to a walking route.</h3>
+                <h2 class="section-heading text-uppercase">Our story</h2>
+                <h3 class="section-subheading text-muted">A city does not feel heat evenly. Five steps, five team members, one question each.</h3>
             </div>
-            <div class="row text-center">
-                <div class="col-md-4">
-                    <span class="fa-stack fa-4x">
-                        <i class="fas fa-circle fa-stack-2x text-primary"></i>
-                        <i class="fas fa-city fa-stack-1x fa-inverse"></i>
-                    </span>
-                    <h4 class="my-3">Digital twin</h4>
-                    <p class="text-muted">Buildings and trees from open data become a 3D city at 2 m resolution. We trace the sun hour by hour to find
-                        every shadow, then compute how hot each spot feels (UTCI).</p>
-                </div>
-                <div class="col-md-4">
-                    <span class="fa-stack fa-4x">
-                        <i class="fas fa-circle fa-stack-2x text-primary"></i>
-                        <i class="fas fa-temperature-half fa-stack-1x fa-inverse"></i>
-                    </span>
-                    <h4 class="my-3">Temperature model</h4>
-                    <p class="text-muted">A machine-learning model trained on a summer of readings from Seoul's street sensors learns how the shape
-                        of a neighbourhood makes it warmer or cooler, and maps air temperature every 20 m.</p>
-                </div>
-                <div class="col-md-4">
-                    <span class="fa-stack fa-4x">
-                        <i class="fas fa-circle fa-stack-2x text-primary"></i>
-                        <i class="fas fa-person-walking fa-stack-1x fa-inverse"></i>
-                    </span>
-                    <h4 class="my-3">Cool route</h4>
-                    <p class="text-muted">Every street gets a heat score. The router trades a little extra distance for less heat exposure, and we
-                        compare it with the shortest route at 10:00, 13:00 and 16:00.</p>
-                </div>
+            <div class="row row-cols-1 row-cols-md-3 row-cols-lg-5 g-4 text-center">
+                <div class="col"><a class="text-decoration-none text-reset" href="/heat-map/">
+                    <span class="fa-stack fa-3x"><i class="fas fa-circle fa-stack-2x text-primary"></i><i class="fas fa-magnifying-glass-location fa-stack-1x fa-inverse"></i></span>
+                    <h4 class="my-3">1 &middot; Diagnose</h4>
+                    <p class="text-muted">Where is it hottest? Urban form and satellite heat give a heat map for every 100&nbsp;m.</p></a></div>
+                <div class="col"><a class="text-decoration-none text-reset" href="/heat-map/">
+                    <span class="fa-stack fa-3x"><i class="fas fa-circle fa-stack-2x text-primary"></i><i class="fas fa-chart-bar fa-stack-1x fa-inverse"></i></span>
+                    <h4 class="my-3">2 &middot; Explain</h4>
+                    <p class="text-muted">Why is it hot there? SHAP and a literature review name the drivers: built-up mass, missing green, materials.</p></a></div>
+                <div class="col"><a class="text-decoration-none text-reset" href="/twin/">
+                    <span class="fa-stack fa-3x"><i class="fas fa-circle fa-stack-2x text-primary"></i><i class="fas fa-city fa-stack-1x fa-inverse"></i></span>
+                    <h4 class="my-3">3 &middot; Simulate</h4>
+                    <p class="text-muted">The 3D twin traces sun and shade street by street, with air temperature learned from 848 sensors.</p></a></div>
+                <div class="col"><a class="text-decoration-none text-reset" href="/solutions/">
+                    <span class="fa-stack fa-3x"><i class="fas fa-circle fa-stack-2x text-primary"></i><i class="fas fa-tree fa-stack-1x fa-inverse"></i></span>
+                    <h4 class="my-3">4 &middot; Act</h4>
+                    <p class="text-muted">What do we build, and where? Canopies, trees and rest stops, plus heat-health policy.</p></a></div>
+                <div class="col"><a class="text-decoration-none text-reset" href="/cool-route/">
+                    <span class="fa-stack fa-3x"><i class="fas fa-circle fa-stack-2x text-primary"></i><i class="fas fa-person-walking fa-stack-1x fa-inverse"></i></span>
+                    <h4 class="my-3">5 &middot; Protect</h4>
+                    <p class="text-muted">What can people do today? A cool route trades a minute of walking for shade.</p></a></div>
             </div>
         </div>
     </section>
@@ -198,6 +220,22 @@
                             Madrid: down 0.9&nbsp;&deg;C for 5.6% more at 13:00; its narrow old-town streets are already shaded.</p></div>
                     </div>
                 </li>
+                <li>
+                    <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/f-shap.jpg" alt="" /></div>
+                    <div class="timeline-panel">
+                        <div class="timeline-heading"><h4>Satellite + ML</h4><h4 class="subheading">The surroundings drive surface heat</h4></div>
+                        <div class="timeline-body"><p class="text-muted">Across 7,000 cells, how built-up the surrounding 200&nbsp;m is moves predicted surface heat by 2.3&nbsp;&deg;C on average,
+                            and how green it is by 1.3&nbsp;&deg;C. The model finds Seoul's hottest cells well; Madrid's even centre is harder.</p></div>
+                    </div>
+                </li>
+                <li class="timeline-inverted">
+                    <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/f-trips.jpg" alt="" /></div>
+                    <div class="timeline-panel">
+                        <div class="timeline-heading"><h4>Six trips</h4><h4 class="subheading">Every cool route was shadier</h4></div>
+                        <div class="timeline-body"><p class="text-muted">On all six cool-route map demonstrations in Seoul and Madrid, the cool route had more shade and a lower feels-like
+                            temperature, for 0.3&ndash;1.5 extra minutes of walking.</p></div>
+                    </div>
+                </li>
                 <li class="timeline-inverted">
                     <div class="timeline-image"><h4>Same heat,<br />two<br />cities</h4></div>
                 </li>
@@ -205,8 +243,30 @@
         </div>
     </section>
 
+    <!-- Team-->
+    <section class="page-section bg-light" id="team">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-heading text-uppercase">Team OnEvolution</h2>
+                <h3 class="section-subheading text-muted">Engineering students from Korea (YEHS) and Europe (BEST).</h3>
+            </div>
+            <div class="row justify-content-center g-4">
+                <div class="col-sm-6 col-lg-4"><div class="team-member"><div class="avatar">RT</div><h4>Raquel Triana</h4>
+                    <p class="text-muted">Urban morphology &amp; heat-prediction model<br /><a href="/heat-map/">City heat map</a></p></div></div>
+                <div class="col-sm-6 col-lg-4"><div class="team-member"><div class="avatar">GB</div><h4>Gunhee Bae</h4>
+                    <p class="text-muted">3D digital twin &amp; sensor temperature model<br /><a href="/twin/">3D twin</a></p></div></div>
+                <div class="col-sm-6 col-lg-4"><div class="team-member"><div class="avatar">SM</div><h4>Stefan Modola</h4>
+                    <p class="text-muted">Cool-route map &amp; routing<br /><a href="/cool-route/">Cool-route map</a></p></div></div>
+                <div class="col-sm-6 col-lg-4"><div class="team-member"><div class="avatar">J</div><h4>Jinseo</h4>
+                    <p class="text-muted">Causes of urban heat &amp; social solutions<br /><a href="/solutions/#causes">Solutions</a></p></div></div>
+                <div class="col-sm-6 col-lg-4"><div class="team-member"><div class="avatar">A</div><h4>Ahyun</h4>
+                    <p class="text-muted">Pedestrian heat measures &amp; route results<br /><a href="/solutions/#physical">Solutions</a></p></div></div>
+            </div>
+        </div>
+    </section>
+
     <!-- Data-->
-    <section class="page-section bg-light" id="data">
+    <section class="page-section" id="data">
         <div class="container">
             <div class="text-center">
                 <h2 class="section-heading text-uppercase">Data</h2>
@@ -220,6 +280,7 @@
                         <li>Street air temperature: S-DoT urban sensors, Seoul Open Data Plaza, Jun&ndash;Aug 2026</li>
                         <li>Weather: Open-Meteo historical archive</li>
                         <li>Trees and walking network: OpenStreetMap</li>
+                        <li>City heat map: Landsat 8/9 surface temperature (Microsoft Planetary Computer), OpenStreetMap districts</li>
                     </ul>
                 </div>
                 <div class="col-md-6 mb-4">
@@ -228,6 +289,7 @@
                         <li>Buildings and trees: PNOA LiDAR 2024, IGN Spain</li>
                         <li>Weather: Ayuntamiento de Madrid municipal weather network</li>
                         <li>Walking network: OpenStreetMap</li>
+                        <li>City heat map: Landsat 8/9 surface temperature, OpenStreetMap buildings and streets</li>
                     </ul>
                 </div>
             </div>

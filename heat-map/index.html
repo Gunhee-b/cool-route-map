@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Urban morphology of six districts in Madrid and Seoul, a Random Forest heat model trained on Landsat surface temperature, SHAP explanations and a street feels-like map." />
+    <title>City-scale heat map | Heat Twin</title>
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/styles.css" rel="stylesheet" />
+    <link href="/assets/css/subpage.css" rel="stylesheet" />
+</head>
+<body id="page-top">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-shrink" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-temperature-half me-2"></i>HEAT TWIN</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">Menu <i class="fas fa-bars ms-1"></i></button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="/heat-map/">Heat map</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/twin/">3D twin</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/cool-route/">Cool routes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/solutions/">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#team">Team</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <header class="subhead">
+        <div class="container">
+            <div class="subhead-step">Step 1 &amp; 2 &middot; Diagnose and explain</div>
+            <h1>City-scale heat map</h1>
+            <p class="lead">Where is it hottest, and why? Building, street and green-space data for six districts become a heat prediction for every 100&nbsp;m cell of Madrid and Seoul, explained factor by factor.</p>
+            <div class="byline">Work by <b>Raquel Triana</b> &middot; OpenStreetMap, Landsat 8/9, Open-Meteo</div>
+        </div>
+    </header>
+
+    <section class="content-section">
+        <div class="container">
+            <h2>Six districts, two very different cities</h2>
+            <p class="kicker">Madrid's centre is a dense, low-rise block city; Seoul's districts are taller but far less covered, with
+                streets that are deep canyons. These measures of urban form became the inputs of the heat model.</p>
+            <figure class="figure-card"><img src="img/morphology.jpg" alt="Building footprints of the six study districts (OpenStreetMap). Top: Madrid Centro, Salamanca, Chamber&iacute;. Bottom: Seoul Jongno, Jung, Yongsan." /><figcaption>Building footprints of the six study districts (OpenStreetMap). Top: Madrid Centro, Salamanca, Chamber&iacute;. Bottom: Seoul Jongno, Jung, Yongsan.</figcaption></figure>
+            <div class="table-wrap">
+                <table class="table">
+                    <thead><tr><th>District</th><th class="num">Building cover (%)</th><th class="num">Mean footprint (m&sup2;)</th><th class="num">Mean height (m)</th><th class="num">Street H/W</th><th class="num">Mean street width (m)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Madrid Centro</td><td class="num">50.5</td><td class="num">370</td><td class="num">15.1</td><td class="num">2.45</td><td class="num">6.2</td></tr>
+                        <tr><td>Madrid Salamanca</td><td class="num">40.5</td><td class="num">429</td><td class="num">18.8</td><td class="num">2.41</td><td class="num">7.8</td></tr>
+                        <tr><td>Madrid Chamber&iacute;</td><td class="num">42.1</td><td class="num">520</td><td class="num">18.2</td><td class="num">2.14</td><td class="num">8.5</td></tr>
+                        <tr><td>Seoul Jongno</td><td class="num">9.8</td><td class="num">204</td><td class="num">29.8</td><td class="num">4.37</td><td class="num">6.8</td></tr>
+                        <tr><td>Seoul Jung</td><td class="num">19.9</td><td class="num">300</td><td class="num">40.1</td><td class="num">5.08</td><td class="num">7.9</td></tr>
+                        <tr><td>Seoul Yongsan</td><td class="num">10.7</td><td class="num">343</td><td class="num">27.2</td><td class="num">3.24</td><td class="num">8.4</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted">Only 7&ndash;20% of OSM buildings carry a height, so heights are partly estimated; street widths fall back to lanes &times; 3&nbsp;m.</p>
+        </div>
+    </section>
+
+    <section class="content-section bg-light">
+        <div class="container">
+            <h2>From urban form to predicted heat</h2>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <ol>
+                        <li><b>100&nbsp;m grid.</b> The six districts were split into about 7,000 cells, each one a training example.</li>
+                        <li><b>Features per cell.</b> Building cover, height and volume, road and green fractions, distance to green space,
+                            water and the city centre, plus the same measures averaged over 200&nbsp;m.</li>
+                        <li><b>Target.</b> Landsat 8/9 land surface temperature, median of summer scenes (Jun&ndash;Aug 2022&ndash;2025,
+                            under 10% cloud), expressed as &deg;C above or below each city's average.</li>
+                        <li><b>Model.</b> Random Forest with 300 trees, tested by leaving one whole district out at a time.</li>
+                        <li><b>Feels-like.</b> Surface heat converted to air temperature (city hot-afternoon value + 0.3 &times; anomaly) and then
+                            to apparent temperature with humidity and wind (Steadman).</li>
+                    </ol>
+                </div>
+                <div class="col-lg-6">
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead><tr><th>Held-out district</th><th class="num">MAE (&deg;C)</th><th class="num">Baseline MAE</th><th class="num">Spearman</th><th class="num">Hotspot AUC</th></tr></thead>
+                            <tbody>
+                                <tr><td>Seoul Jung</td><td class="num">1.92</td><td class="num">3.51</td><td class="num">0.65</td><td class="num">0.81</td></tr>
+                                <tr><td>Seoul Jongno</td><td class="num">3.52</td><td class="num">5.09</td><td class="num">0.65</td><td class="num">0.84</td></tr>
+                                <tr><td>Seoul Yongsan</td><td class="num">3.93</td><td class="num">4.92</td><td class="num">0.30</td><td class="num">0.61</td></tr>
+                                <tr><td>Madrid Centro</td><td class="num">3.60</td><td class="num">1.61</td><td class="num">0.35</td><td class="num">0.60</td></tr>
+                                <tr><td>Madrid Chamber&iacute;</td><td class="num">1.84</td><td class="num">0.99</td><td class="num">&minus;0.19</td><td class="num">0.49</td></tr>
+                                <tr><td>Madrid Salamanca</td><td class="num">1.73</td><td class="num">1.01</td><td class="num">0.04</td><td class="num">0.53</td></tr>
+                                <tr><td><b>All districts</b></td><td class="num"><b>3.18</b></td><td class="num"><b>3.98</b></td><td class="num"><b>0.50</b></td><td class="num"><b>0.71</b></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="callout">The model beats the "city average" baseline in all three Seoul districts and finds Seoul's hottest 20% of cells
+                        well (AUC 0.81&ndash;0.84). In Madrid's evenly built centre it does not beat the baseline yet: there, form alone
+                        does not separate hot from cool cells.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <h2>Observed vs predicted heat</h2>
+            <p class="kicker">Left: satellite surface heat. Middle: the model's prediction. Right: the street feels-like temperature.
+                Same colour scale in both cities.</p>
+            <figure class="figure-card"><img src="img/seoul-maps.jpg" alt="Seoul (Jongno, Jung, Yongsan): parks, the northern hills and the Han river stand out as cool; dense lowlands run several degrees above the city average at the surface." /><figcaption>Seoul (Jongno, Jung, Yongsan): parks, the northern hills and the Han river stand out as cool; dense lowlands run several degrees above the city average at the surface.</figcaption></figure>
+            <figure class="figure-card"><img src="img/madrid-maps.jpg" alt="Madrid (Centro, Salamanca, Chamber&iacute;): surface heat is more uniform; the model predicts more heat in southern Centro than the satellite observed." /><figcaption>Madrid (Centro, Salamanca, Chamber&iacute;): surface heat is more uniform; the model predicts more heat in southern Centro than the satellite observed.</figcaption></figure>
+            <p class="small text-muted">Surface temperature is a daytime satellite measure, used here as a proxy for heat, not air temperature. The feels-like map uses one humidity value per city
+                and ignores direct sun and wall radiation &mdash; that is what the 3D twin adds.</p>
+        </div>
+    </section>
+
+    <section class="content-section bg-light">
+        <div class="container">
+            <h2>Why is it hot there? (SHAP)</h2>
+            <p class="kicker">SHAP splits each prediction into the contribution of every factor, in &deg;C. The surroundings matter most:
+                how built-up and how green the 200&nbsp;m around a cell is.</p>
+            <div class="row g-4">
+                <div class="col-md-6"><figure class="figure-card"><img src="img/shap-ranking.jpg" alt="Average impact per factor: built-up surroundings (+2.3&nbsp;&deg;C) and green surroundings (1.3&nbsp;&deg;C) lead." /><figcaption>Average impact per factor: built-up surroundings (+2.3&nbsp;&deg;C) and green surroundings (1.3&nbsp;&deg;C) lead.</figcaption></figure></div>
+                <div class="col-md-6"><figure class="figure-card"><img src="img/shap-cities.jpg" alt="Seoul vs Madrid: the same drivers rank first in both cities, with much larger effects in Seoul." /><figcaption>Seoul vs Madrid: the same drivers rank first in both cities, with much larger effects in Seoul.</figcaption></figure></div>
+                <div class="col-md-6"><figure class="figure-card"><img src="img/shap-beeswarm.jpg" alt="Each dot is a cell: high built-up surroundings (red) push heat up; high green surroundings push it down." /><figcaption>Each dot is a cell: high built-up surroundings (red) push heat up; high green surroundings push it down.</figcaption></figure></div>
+                <div class="col-md-6"><figure class="figure-card"><img src="img/shap-hottest-cell.jpg" alt="The hottest cell explained: densely built surroundings and little green nearby add up to about +9&nbsp;&deg;C." /><figcaption>The hottest cell explained: densely built surroundings and little green nearby add up to about +9&nbsp;&deg;C.</figcaption></figure></div>
+            </div>
+            <div class="callout"><b>What this means for action:</b> add trees where green cover is low, use cooler pavement where asphalt dominates,
+                and prioritise the densest blocks &mdash; the levers the <a href="/solutions/">solutions</a> build on.</div>
+            <p class="next-links mt-4"><a href="/twin/">Next: simulate it in the 3D twin &rarr;</a><a href="/solutions/">See the solutions &rarr;</a></p>
+        </div>
+    </section>
+
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-lg-start">&copy; 2026 Team OnEvolution &middot; YEHS &times; BEST Engineering Sprint</div>
+                <div class="col-lg-6 text-lg-end small">Theme: <a class="link-dark" href="https://startbootstrap.com/theme/agency">Start Bootstrap Agency</a> (MIT)</div>
+            </div>
+        </div>
+    </footer>
+    <a class="home-btn" href="/" aria-label="Back to the home page">&larr; Home</a>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

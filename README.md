@@ -37,3 +37,13 @@ python3 -m http.server 8000
 - 도시별 뷰어: `twin/seoul/`, `twin/madrid/`
 - 생성 방법: heat_twin 패키지에서 `python tools/export_site.py --config config_seoul.yaml config_madrid.yaml --out <이 저장소>/twin`
 - 배포: 빌드 단계 없는 정적 사이트입니다. Vercel에서 이 저장소를 Import하고 Framework Preset을 **Other**로 두면 `main`에 push할 때마다 자동 배포됩니다. 설정은 `vercel.json`.
+
+## Site structure
+
+| Path | Content | By |
+|---|---|---|
+| `/` | Home: story, explore cards, findings, team | Team OnEvolution |
+| `/heat-map/` | Urban morphology, Landsat + Random Forest heat model, SHAP, feels-like maps | Raquel Triana |
+| `/twin/` | 3D digital twins of Seoul and Madrid, sensor temperature model | Gunhee Bae |
+| `/cool-route/` | 2D cool-route map | Stefan Modola |
+| `/solutions/` | Heat factors and social measures; pedestrian measures and route results | Jinseo, Ahyun |
