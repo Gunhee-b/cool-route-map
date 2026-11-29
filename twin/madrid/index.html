@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Heat twin - Madrid</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/deck.gl@9.0.38/dist.min.js"></script>
+<style>
+  html, body, #map { margin: 0; height: 100%; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f1f1f; }
+  .panel { position: absolute; top: 12px; left: 12px; background: #fff; border-radius: 8px; padding: 12px 14px;
+           box-shadow: 0 1px 4px rgba(0,0,0,.2); width: 290px; z-index: 10; }
+  .ramp { height: 10px; border-radius: 3px; margin: 4px 0 2px; }
+  .ticks { display: flex; justify-content: space-between; color: #6b6b6b; }
+  h1 { font-size: 15px; margin: 0 0 2px; } .sub { color: #6b6b6b; margin-bottom: 10px; }
+  .hours button { border: 1px solid #c8c8c8; background: #fff; border-radius: 6px; padding: 4px 10px; margin-right: 4px; cursor: pointer; }
+  .hours button.on { background: #1f1f1f; color: #fff; border-color: #1f1f1f; }
+  label { display: block; margin: 2px 0; } .sec { margin-top: 10px; font-weight: 600; }
+  .key { display: inline-block; width: 22px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+  table { border-collapse: collapse; width: 100%; margin-top: 4px; } td, th { text-align: left; padding: 2px 4px; }
+  th { color: #6b6b6b; font-weight: 400; }
+</style></head><body>
+<div id="map"></div>
+<div class="panel">
+  <h1>Heat twin - Madrid</h1><div class="sub"><a href="../">&larr; all cities</a> · 2026-08-10 · 1800 m area · hover for values</div>
+  <div class="hours" id="hours"></div>
+  <div class="sec">Layers</div>
+  <label><input type="radio" name="grid" value="ta" checked> Air temperature grid (20 m)</label>
+  <label><input type="radio" name="grid" value="utci"> Felt temperature grid (UTCI, 20 m)</label>
+  <label><input type="radio" name="grid" value="none"> No grid</label>
+  <label><input type="checkbox" id="lo" checked> S-DoT sensors (measured)</label>
+  <label><input type="checkbox" id="lb" checked> Buildings (3D)</label>
+  <label><input type="checkbox" id="lt" checked> Trees</label>
+  <label><input type="checkbox" id="ls"> Streets by UTCI</label>
+  <label><input type="checkbox" id="lr" checked> Routes</label>
+  <div id="summary" class="sub" style="margin-top:8px"></div>
+  <div class="sec" id="legtitle"></div><div id="legend"></div>
+  <div class="sec">Routes at <span id="rh"></span></div><div id="routes"></div>
+</div>
+<script>
+const CFG = {"center": [-3.7066, 40.41311], "hours": [10, 13, 16], "routes": [{"route": "lavapies_to_sol", "hour": "10", "shortest_m": "1083", "cool_m": "1083", "extra_distance_pct": "0.0", "utci_shortest": "26.0", "utci_cool": "25.8", "utci_reduction": "0.2"}, {"route": "lavapies_to_sol", "hour": "13", "shortest_m": "1083", "cool_m": "1143", "extra_distance_pct": "5.6", "utci_shortest": "33.3", "utci_cool": "32.4", "utci_reduction": "0.9"}, {"route": "lavapies_to_sol", "hour": "16", "shortest_m": "1083", "cool_m": "1125", "extra_distance_pct": "3.9", "utci_shortest": "35.0", "utci_cool": "34.4", "utci_reduction": "0.6"}], "met_ta": {"10": 27.5, "13": 33.3, "16": 35.6}};
+const RAMP = [[255, 237, 160], [254, 178, 76], [240, 59, 32], [128, 0, 38]];  // light yellow -> dark red
+const STRESS = v => v < 26 ? 'no heat stress' : v < 32 ? 'moderate heat stress' : v < 38 ? 'strong heat stress'
+                 : v < 46 ? 'very strong heat stress' : 'extreme heat stress';
+const SCALE = {ta: [30, 40], utci: [30, 45]};  // replaced by the data range (2nd-98th percentile, all hours)
+const colour = (v, kind) => { const [lo, hi] = SCALE[kind];
+  const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * (RAMP.length - 1);
+  const i = Math.min(Math.floor(t), RAMP.length - 2), f = t - i;
+  return RAMP[i].map((c, k) => Math.round(c + (RAMP[i + 1][k] - c) * f)); };
+let grid = 'ta';
+function legend() {
+  const kind = grid === 'none' ? 'utci' : grid;
+  const [lo, hi] = SCALE[kind];
+  document.getElementById('legtitle').innerHTML = kind === 'ta' ? 'Air temperature (&deg;C)' : 'Felt temperature (UTCI, &deg;C)';
+  const g = RAMP.map((c, i) => `rgb(${c}) ${i / (RAMP.length - 1) * 100}%`).join(',');
+  document.getElementById('legend').innerHTML = `<div class="ramp" style="background:linear-gradient(90deg,${g})"></div>
+    <div class="ticks"><span>${lo.toFixed(0)}</span><span>${((lo + hi) / 2).toFixed(0)}</span><span>${hi.toFixed(0)}</span></div>
+    <div class="sub">${kind === 'ta' ? 'grid and sensor dots share this scale; same for every hour'
+      : 'grid and streets share this scale; above 32 strong, above 38 very strong heat stress. Sensor dots stay on the air-temperature scale'}</div>`; }
+function range(features, prefix) {
+  const v = features.flatMap(f => CFG.hours.map(h => f.properties[prefix + h])).filter(x => x != null).sort((a, b) => a - b);
+  return v.length ? [Math.floor(v[Math.floor(v.length * 0.02)]), Math.ceil(v[Math.floor(v.length * 0.98)])] : null; }
+function summary() {
+  const parts = [];
+  if (CFG.met_ta[hour] != null) parts.push(`Weather station air ${CFG.met_ta[hour]} °C`);
+  if (data.grid) { const v = data.grid.features.map(f => f.properties['ta_' + hour]).filter(x => x != null);
+    if (v.length) parts.push(`twin air ${Math.min(...v).toFixed(1)}–${Math.max(...v).toFixed(1)} °C`); }
+  if (data.sensors) { const v = data.sensors.features.map(f => f.properties['ta_' + hour]).filter(x => x != null).sort((a, b) => a - b);
+    if (v.length) parts.push(`S-DoT measured median ${v[Math.floor(v.length / 2)].toFixed(1)} °C (${v.length} sensors)`); }
+  document.getElementById('summary').innerHTML = parts.join('<br>'); }
+let hour = CFG.hours.includes(13) ? 13 : CFG.hours[0];
+const show = {b: true, t: true, s: false, r: true, o: true};
+const data = {};
+const RUN = Date.now();
+const load = async f => { try { const r = await fetch(f + '?run=' + RUN, {cache: 'no-store'}); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+
+const map = new maplibregl.Map({container: 'map', style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+  center: CFG.center, zoom: 15.3, pitch: 45, bearing: -20, antialias: true});
+const overlay = new deck.MapboxOverlay({interleaved: false, layers: [],
+  getTooltip: ({object, layer}) => {
+    if (!object) return null; const p = object.properties || {};
+    if (layer.id === 'streets') { const v = p['utci_' + hour]; return v == null ? null : `UTCI ${v.toFixed(1)} °C at ${hour}h\n${STRESS(v)}`; }
+    if (layer.id === 'grid') { const a = p['ta_' + hour], u = p['utci_' + hour];
+      return `${hour}h  air ${a == null ? '-' : a.toFixed(1)} °C\nfelt (UTCI) ${u == null ? '-' : u.toFixed(1)} °C${u == null ? '' : '\n' + STRESS(u)}`; }
+    if (layer.id === 'sensors') { const a = p['ta_' + hour], d = p['anomaly_' + hour];
+      return a == null ? `S-DoT ${p.sn}: no data at ${hour}h` : `S-DoT ${p.sn} measured ${a.toFixed(1)} °C at ${hour}h\n${d >= 0 ? '+' : ''}${d.toFixed(1)} °C vs Seoul median`; }
+    if (layer.id === 'buildings') return p.height_m != null ? `Building ${Number(p.height_m).toFixed(0)} m` : null;
+    if (layer.id === 'routes') return `${p.kind} route, ${hour}h`;
+    return null; }});
+map.addControl(overlay); map.addControl(new maplibregl.NavigationControl());
+
+function layers() {
+  const L = [];
+  if (data.area) L.push(new deck.GeoJsonLayer({id: 'area', data: data.area, filled: false, stroked: true,
+    getLineColor: [31, 31, 31, 160], getLineWidth: 2, lineWidthUnits: 'pixels'}));
+  if (grid !== 'none' && data.grid) L.push(new deck.GeoJsonLayer({id: 'grid', data: data.grid, pickable: true,
+    stroked: false, filled: true, opacity: 0.7,
+    getFillColor: f => { const v = f.properties[grid + '_' + hour]; return v == null ? [0, 0, 0, 0] : colour(v, grid); },
+    updateTriggers: {getFillColor: [hour, grid]}}));
+  if (show.t && data.trees) L.push(new deck.GeoJsonLayer({id: 'trees', data: data.trees, filled: true, stroked: false,
+    pointType: 'circle', getPointRadius: 3, getFillColor: [46, 139, 87, 150]}));
+  if (show.s && data.streets) L.push(new deck.GeoJsonLayer({id: 'streets', data: data.streets, pickable: true,
+    getLineColor: f => { const v = f.properties['utci_' + hour]; return v == null ? [160, 160, 160] : colour(v, 'utci'); },
+    getLineWidth: 4, lineWidthUnits: 'pixels', updateTriggers: {getLineColor: hour}}));
+  if (show.r && data.routes) L.push(new deck.GeoJsonLayer({id: 'routes', pickable: true,
+    data: {type: 'FeatureCollection', features: data.routes.features.filter(f => String(f.properties.hour) === String(hour))},
+    getLineColor: f => f.properties.kind === 'cool' ? [0, 168, 136] : [37, 125, 224],
+    getLineWidth: f => f.properties.kind === 'cool' ? 8 : 5, lineWidthUnits: 'pixels',
+    parameters: {depthTest: false}}));  // routes stay visible behind buildings
+  if (show.b && data.buildings) L.push(new deck.GeoJsonLayer({id: 'buildings', data: data.buildings, pickable: true,
+    extruded: true, wireframe: false, getElevation: f => Number(f.properties.height_m) || 3,
+    getFillColor: f => { const h = Math.min(Number(f.properties.height_m) || 3, 60); const g = 235 - h * 2; return [g, g, g + 4, 215]; },
+    material: {ambient: 0.5, diffuse: 0.6}}));
+  if (show.o && data.sensors) L.push(new deck.GeoJsonLayer({id: 'sensors', data: data.sensors, pickable: true,
+    pointType: 'circle', getPointRadius: 11, pointRadiusUnits: 'pixels', stroked: true, getLineColor: [255, 255, 255],
+    getLineWidth: 3, lineWidthUnits: 'pixels', parameters: {depthTest: false},
+    getFillColor: f => { const v = f.properties['ta_' + hour]; return v == null ? [200, 200, 200] : colour(v, 'ta'); },
+    updateTriggers: {getFillColor: hour}}));
+  return L;
+}
+function routesTable() {
+  document.getElementById('rh').textContent = hour + 'h';
+  const rows = CFG.routes.filter(r => String(r.hour) === String(hour));
+  document.getElementById('routes').innerHTML = rows.length ? '<table><tr><th>route</th><th>length</th><th>UTCI</th></tr>' +
+    rows.map(r => `<tr><td colspan="3"><b>${r.route}</b></td></tr>
+      <tr><td><span class="key" style="background:rgb(37,125,224)"></span>shortest</td><td>${r.shortest_m} m</td><td>${r.utci_shortest} °C</td></tr>
+      <tr><td><span class="key" style="background:rgb(0,168,136)"></span>cool</td><td>${r.cool_m} m (+${r.extra_distance_pct}%)</td><td>${r.utci_cool} °C</td></tr>`).join('') +
+    '</table>' : '<div class="sub">no routes</div>';
+}
+function redraw() { overlay.setProps({layers: layers()}); routesTable(); summary(); legend();
+  document.querySelectorAll('#hours button').forEach(b => b.classList.toggle('on', Number(b.dataset.h) === hour)); }
+document.getElementById('hours').innerHTML = CFG.hours.map(h => `<button data-h="${h}">${h}:00</button>`).join('');
+document.querySelectorAll('#hours button').forEach(b => b.onclick = () => { hour = Number(b.dataset.h); redraw(); });
+document.querySelectorAll('input[name=grid]').forEach(r => r.onchange = e => { grid = e.target.value; redraw(); });
+[['lb', 'b'], ['lt', 't'], ['ls', 's'], ['lr', 'r'], ['lo', 'o']].forEach(([id, k]) =>
+  document.getElementById(id).onchange = e => { show[k] = e.target.checked; redraw(); });
+(async () => {
+  [data.area, data.streets, data.routes, data.trees, data.grid, data.sensors] = await Promise.all(
+    ['area', 'streets_heat', 'routes', 'trees_clip', 'temperature_grid', 'sdot_sensors'].map(n => load(n + '.geojson')));
+  if (data.grid) { const a = range(data.grid.features, 'ta_'), u = range(data.grid.features, 'utci_');
+    if (a) SCALE.ta = a; if (u) SCALE.utci = u; }
+  if (data.sensors) { const s = range(data.sensors.features, 'ta_');
+    if (s) SCALE.ta = [Math.min(SCALE.ta[0], s[0]), Math.max(SCALE.ta[1], s[1])]; }
+  if (!data.sensors) document.getElementById('lo').parentElement.style.display = 'none';
+  if (!data.grid) { grid = 'none'; document.querySelector('input[name=grid][value=none]').checked = true;
+    show.s = true; document.getElementById('ls').checked = true; }
+  redraw();
+  data.buildings = await load('buildings_clip.geojson');  // largest file last, so the rest shows first
+  redraw();
+})();
+</script></body></html>

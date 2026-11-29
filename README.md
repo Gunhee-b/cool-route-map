@@ -27,3 +27,12 @@ python3 -m http.server 8000
 ## 배경지도 출처
 
 © OpenStreetMap contributors (CARTO 키를 넣으면 © CARTO 추가)
+
+## 3D 디지털 트윈 (`twin/`)
+
+서울(종로)·마드리드(솔·라바피에스) 1.8 km 영역의 3D 디지털 트윈입니다. 건물·나무를 3D로 보여주고, 20 m 격자의 기온·체감온도(UTCI), S-DoT 실측 센서, 최단경로 vs 쿨루트를 시간대(10·13·16시)별로 비교합니다.
+
+- 첫 페이지: `twin/index.html` → 배포 후 `/twin/`
+- 도시별 뷰어: `twin/seoul/`, `twin/madrid/`
+- 생성 방법: heat_twin 패키지에서 `python tools/export_site.py --config config_seoul.yaml config_madrid.yaml --out <이 저장소>/twin`
+- 배포: 빌드 단계 없는 정적 사이트입니다. Vercel에서 이 저장소를 Import하고 Framework Preset을 **Other**로 두면 `main`에 push할 때마다 자동 배포됩니다. 설정은 `vercel.json`.

@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "area",
+"xy_coordinate_resolution": 1e-06,
+"features": [
+{ "type": "Feature", "properties": { "city": "madrid" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -3.695929, 40.405051 ], [ -3.696096, 40.421267 ], [ -3.717312, 40.421137 ], [ -3.71714, 40.404922 ], [ -3.695929, 40.405051 ] ] ] } }
+]
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat Twin - Seoul & Madrid</title>
+<style>
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f1f1f; background: #f6f6f4; }
+  main { max-width: 920px; margin: 0 auto; padding: 48px 24px; }
+  h1 { font-size: 28px; margin: 0 0 6px; } .lead { color: #555; margin: 0 0 32px; max-width: 640px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  a.card { display: block; background: #fff; border-radius: 12px; padding: 22px; text-decoration: none; color: inherit;
+           box-shadow: 0 1px 3px rgba(0,0,0,.12); transition: box-shadow .15s; }
+  a.card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.16); }
+  .card h2 { margin: 0 0 4px; font-size: 20px; } .meta { color: #6b6b6b; font-size: 13px; margin-bottom: 12px; }
+  .card ul { margin: 0; padding-left: 18px; } .go { margin-top: 14px; font-weight: 600; color: #257de0; }
+  footer { margin-top: 40px; color: #6b6b6b; font-size: 13px; }
+</style></head><body><main>
+<h1>Heat Twin &middot; Seoul &amp; Madrid</h1>
+<p class="lead">Street-level digital twins of two hot city centres: 3D buildings and trees, air and felt temperature
+(UTCI) for a summer heat day, and a walking route that avoids the worst heat.
+YEHS &times; BEST Engineering Sprint 2026 &mdash; Green City.</p>
+<div class="cards"><a class="card" href="seoul/"><h2>Seoul</h2><div class="meta">2026-08-07 &middot; 1800 m &times; 1800 m</div><ul><li>Air temperature 37.6 &deg;C at 13:00</li><li>10 S-DoT sensors with measured temperature</li><li>Cool route: &minus;1.4 &deg;C felt temperature for +5.7% distance (16:00)</li></ul><div class="go">Open the 3D twin &rarr;</div></a><a class="card" href="madrid/"><h2>Madrid</h2><div class="meta">2026-08-10 &middot; 1800 m &times; 1800 m</div><ul><li>Air temperature 33.3 &deg;C at 13:00</li><li>Cool route: &minus;0.9 &deg;C felt temperature for +5.6% distance (13:00)</li></ul><div class="go">Open the 3D twin &rarr;</div></a></div>
+<footer>Data: Seoul: GIS건물통합정보 (buildings), S-DoT sensors (Seoul Open Data Plaza), Open-Meteo weather, OpenStreetMap trees and streets; Madrid: PNOA LiDAR 2024 (IGN), Madrid municipal weather network, OpenStreetMap streets. Felt temperature uses a simplified radiation model; compare places, not absolute values.
+Base map &copy; OpenStreetMap contributors &copy; CARTO.</footer>
+</main></body></html>

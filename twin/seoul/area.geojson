@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "area",
+"xy_coordinate_resolution": 1e-06,
+"features": [
+{ "type": "Feature", "properties": { "city": "seoul" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 127.001675, 37.563375 ], [ 127.001676, 37.579593 ], [ 126.981298, 37.579592 ], [ 126.981302, 37.563374 ], [ 127.001675, 37.563375 ] ] ] } }
+]
+}

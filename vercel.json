@@ -1,0 +1,12 @@
+{
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/(.*)\\.geojson",
+      "headers": [
+        { "key": "Content-Type", "value": "application/geo+json" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ]
+}

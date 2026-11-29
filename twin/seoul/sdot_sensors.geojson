@@ -1,0 +1,17 @@
+{
+"type": "FeatureCollection",
+"name": "sdot_sensors",
+"xy_coordinate_resolution": 1e-06,
+"features": [
+{ "type": "Feature", "properties": { "sn": "V02Q1940719", "ta_10": 33.5, "ta_13": 37.1, "ta_16": 37.4, "anomaly_10": -1.0, "anomaly_13": -1.0, "anomaly_16": -1.4 }, "geometry": { "type": "Point", "coordinates": [ 126.990244, 37.574464 ] } },
+{ "type": "Feature", "properties": { "sn": "V02Q1940843", "ta_10": 35.1, "ta_13": 40.0, "ta_16": 40.6, "anomaly_10": 0.6, "anomaly_13": 1.9, "anomaly_16": 1.8 }, "geometry": { "type": "Point", "coordinates": [ 126.985913, 37.578937 ] } },
+{ "type": "Feature", "properties": { "sn": "V02Q1940839", "ta_10": 34.1, "ta_13": 36.9, "ta_16": 38.3, "anomaly_10": -0.4, "anomaly_13": -1.2, "anomaly_16": -0.5 }, "geometry": { "type": "Point", "coordinates": [ 126.990609, 37.571219 ] } },
+{ "type": "Feature", "properties": { "sn": "V02Q1940536", "ta_10": 34.6, "ta_13": 39.3, "ta_16": 38.6, "anomaly_10": 0.1, "anomaly_13": 1.2, "anomaly_16": -0.2 }, "geometry": { "type": "Point", "coordinates": [ 126.99722, 37.563561 ] } },
+{ "type": "Feature", "properties": { "sn": "V02Q1940562", "ta_10": 36.2, "ta_13": 39.2, "ta_16": 38.4, "anomaly_10": 1.7, "anomaly_13": 1.1, "anomaly_16": -0.4 }, "geometry": { "type": "Point", "coordinates": [ 126.991035, 37.565542 ] } },
+{ "type": "Feature", "properties": { "sn": "V02Q1940540", "ta_10": 34.3, "ta_13": 38.4, "ta_16": 38.1, "anomaly_10": -0.2, "anomaly_13": 0.3, "anomaly_16": -0.7 }, "geometry": { "type": "Point", "coordinates": [ 126.984372, 37.565311 ] } },
+{ "type": "Feature", "properties": { "sn": "V02Q1940566", "ta_10": 34.9, "ta_13": 39.2, "ta_16": 39.7, "anomaly_10": 0.4, "anomaly_13": 1.1, "anomaly_16": 0.9 }, "geometry": { "type": "Point", "coordinates": [ 126.995185, 37.567234 ] } },
+{ "type": "Feature", "properties": { "sn": "OC3CL200211", "ta_10": 34.7, "ta_13": 36.8, "ta_16": 37.7, "anomaly_10": 0.2, "anomaly_13": -1.3, "anomaly_16": -1.1 }, "geometry": { "type": "Point", "coordinates": [ 126.982129, 37.569124 ] } },
+{ "type": "Feature", "properties": { "sn": "OC3CL200014", "ta_10": 33.1, "ta_13": 36.0, "ta_16": 36.2, "anomaly_10": -1.4, "anomaly_13": -2.1, "anomaly_16": -2.6 }, "geometry": { "type": "Point", "coordinates": [ 126.984504, 37.563574 ] } },
+{ "type": "Feature", "properties": { "sn": "OC3CL200041", "ta_10": 34.0, "ta_13": 37.7, "ta_16": null, "anomaly_10": -0.5, "anomaly_13": -0.4, "anomaly_16": null }, "geometry": { "type": "Point", "coordinates": [ 126.981937, 37.563866 ] } }
+]
+}
