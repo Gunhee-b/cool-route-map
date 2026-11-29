@@ -8,11 +8,12 @@ Team OnEvolution — Part 3: Pedestrian Cool-Route Map
 
 | 파일 | 내용 |
 |---|---|
-| `index.html` | Leaflet 기반 지도 페이지 (빌드 불필요) |
-| `seoul_walkable_streets.geojson` | 서울 중구·명동 보행 구간 1,424개 |
-| `seoul_cool_paths.geojson` | 서울 시범 이동 3건의 최단경로/쿨루트 |
-| `madrid_walkable_streets.geojson` | 마드리드 센트로·솔 광장 보행 구간 1,966개 |
-| `madrid_cool_paths.geojson` | 마드리드 시범 이동 3건의 최단경로/쿨루트 |
+| `index.html` | 첫 페이지: 쿨루트 지도와 3D 디지털 트윈으로 가는 입구 |
+| `cool-route/index.html` | Leaflet 기반 쿨루트 지도 (빌드 불필요) |
+| `cool-route/seoul_walkable_streets.geojson` | 서울 중구·명동 보행 구간 1,424개 |
+| `cool-route/seoul_cool_paths.geojson` | 서울 시범 이동 3건의 최단경로/쿨루트 |
+| `cool-route/madrid_walkable_streets.geojson` | 마드리드 센트로·솔 광장 보행 구간 1,966개 |
+| `cool-route/madrid_cool_paths.geojson` | 마드리드 시범 이동 3건의 최단경로/쿨루트 |
 | `README.txt` | 데이터 설명 (좌표계 WGS84, 속성 목록) |
 
 ## 로컬에서 보기
@@ -21,7 +22,7 @@ Team OnEvolution — Part 3: Pedestrian Cool-Route Map
 
 ```bash
 python3 -m http.server 8000
-# 브라우저에서 http://localhost:8000
+# 브라우저에서 http://localhost:8000  (/cool-route/, /twin/)
 ```
 
 ## 배경지도 출처
