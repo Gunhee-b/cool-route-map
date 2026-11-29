@@ -1,0 +1,6 @@
+# Static site only: keep Python analysis code out of the deployment,
+# otherwise Vercel treats the project as a Python app and looks for app.py
+*.py
+**/requirements.txt
+pyproject.toml
+ML/data/
