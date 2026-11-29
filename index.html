@@ -1,78 +1,258 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seoul · Madrid Heat Twin — Team OnEvolution</title>
-<meta name="description" content="서울과 마드리드 도심의 열섬을 보여주는 쿨루트 지도와 3D 디지털 트윈 · YEHS × BEST Engineering Sprint 2026">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f2f1ee,#121416);--ink:light-dark(#15181b,#eceae6);--mute:light-dark(#5d636a,#9aa1a8);--panel:light-dark(#ffffff,#1b1e21);--line:light-dark(#d9d6d0,#2c3034);--cool:#1f8fff;--acc:#e2462c}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,-apple-system,sans-serif}
-main{max-width:1000px;margin:0 auto;padding:56px 24px 40px}
-.eyebrow{color:var(--mute);font-size:14px;letter-spacing:.02em;margin:0 0 8px}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:0 0 14px}
-.lead{color:var(--mute);max-width:680px;margin:0 0 36px}
-.ramp{height:6px;border-radius:3px;max-width:320px;margin:0 0 40px;background:linear-gradient(90deg,#1f8fff,#2bb5a0,#f2b33d,#e2462c,#8e1b1b)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-a.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
-a.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:12px;align-self:flex-start}
-.tag.cool{background:color-mix(in srgb,var(--cool) 14%,transparent);color:var(--cool)}
-.tag.hot{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
-.card h2{font-size:22px;margin:0 0 6px}
-.card p{color:var(--mute);margin:0 0 14px;font-size:15px}
-.card ul{margin:0 0 18px;padding-left:18px;font-size:15px}
-.card li{margin:3px 0}
-.go{margin-top:auto;font-weight:600;color:var(--cool)}
-.card.hot .go{color:var(--acc)}
-section.how{margin-top:44px;border-top:1px solid var(--line);padding-top:28px}
-section.how h3{font-size:17px;margin:0 0 12px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;font-size:14px;color:var(--mute)}
-.steps b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
-footer{margin-top:40px;color:var(--mute);font-size:13px}
-footer a{color:inherit}
-</style></head>
-<body><main>
-<p class="eyebrow">YEHS × BEST Engineering Sprint 2026 · Green City · Team OnEvolution</p>
-<h1>서울과 마드리드, 같은 열섬을 걷다</h1>
-<p class="lead">한국과 유럽 도심이 함께 겪는 도시 열섬을 공공 데이터로 재현했습니다. 거리마다 얼마나 덥게 느껴지는지 보고,
-가장 더운 구간을 피해 걷는 <b>쿨루트</b>를 최단경로와 비교해 보세요.</p>
-<div class="ramp" aria-hidden="true"></div>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Street-level heat digital twins of Seoul and Madrid: 3D city models, air and felt temperature, and walking routes that avoid the worst heat. Team OnEvolution, YEHS x BEST Engineering Sprint 2026." />
+    <title>Heat Twin | Seoul &amp; Madrid</title>
+    <!-- Font Awesome icons (free version)-->
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
+    <!-- Theme: Start Bootstrap "Agency" (MIT), recoloured for this project -->
+    <link href="assets/css/styles.css" rel="stylesheet" />
+    <style>
+        header.masthead {
+            background-image: linear-gradient(rgba(16, 18, 20, .62), rgba(16, 18, 20, .72)), url("assets/img/hero.jpg");
+        }
+        header.masthead .masthead-heading { text-transform: none; }
+        .masthead-lead { max-width: 720px; margin: 0 auto 2.5rem; font-size: 1.15rem; opacity: .9; }
+        .navbar-brand { font-family: Montserrat, sans-serif; letter-spacing: .08em; }
+        .navbar-brand .fa-temperature-half { color: #e8552f; }
+        .portfolio-item img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+        .stat { font-family: Montserrat, sans-serif; font-size: 2.6rem; font-weight: 700; color: #e8552f; line-height: 1.1; }
+        .stat-label { color: #6c757d; font-size: .95rem; }
+        .timeline .timeline-image img { width: 100%; height: 100%; object-fit: cover; }
+        .data-list li { margin-bottom: .45rem; }
+        .footer a { text-decoration: none; }
+    </style>
+</head>
+<body id="page-top">
+    <!-- Navigation-->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#page-top"><i class="fas fa-temperature-half me-2"></i>HEAT TWIN</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                Menu <i class="fas fa-bars ms-1"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">Explore</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#approach">Approach</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#findings">Findings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#data">Data</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-<div class="cards">
- <a class="card" href="/cool-route/">
-  <span class="tag cool">2D 지도</span>
-  <h2>쿨루트 지도</h2>
-  <p>보행 구간별 체감온도·기온·그늘 비율을 색으로 보고, 시범 이동의 최단경로와 쿨루트를 비교합니다.</p>
-  <ul>
-   <li>서울 중구·명동 보행 구간 1,424개</li>
-   <li>마드리드 센트로·솔 광장 보행 구간 1,966개</li>
-   <li>도시별 시범 이동 3건, 구간별 값 확인</li>
-  </ul>
-  <span class="go">쿨루트 지도 열기 &rarr;</span>
- </a>
- <a class="card hot" href="/twin/">
-  <span class="tag hot">3D 디지털 트윈</span>
-  <h2>3D 디지털 트윈</h2>
-  <p>건물·나무를 3D로 재현하고, 폭염일의 시간대별 기온과 체감온도(UTCI)를 20 m 격자로 보여줍니다.</p>
-  <ul>
-   <li>서울 종로 · 마드리드 솔·라바피에스, 각 1.8 km × 1.8 km</li>
-   <li>10·13·16시 기온·체감온도, 서울 S-DoT 센서 실측값</li>
-   <li>쿨루트 효과: 서울 체감 −1.4 °C (+5.7%), 마드리드 −0.9 °C (+5.6%)</li>
-  </ul>
-  <span class="go">3D 디지털 트윈 열기 &rarr;</span>
- </a>
-</div>
+    <!-- Masthead-->
+    <header class="masthead">
+        <div class="container">
+            <div class="masthead-subheading">Seoul &middot; Madrid</div>
+            <div class="masthead-heading">Walking the same heat island</div>
+            <p class="masthead-lead">Seoul and Madrid face the same urban heat island. We rebuilt a district of each city from open data
+                to show how hot every street feels on a summer heat day, and which walking route avoids the worst of it.</p>
+            <a class="btn btn-primary btn-xl text-uppercase" href="#portfolio">Explore the maps</a>
+        </div>
+    </header>
 
-<section class="how">
- <h3>어떻게 만들었나</h3>
- <div class="steps">
-  <div><b>1 · 디지털 트윈</b>건물(GIS건물통합정보, PNOA LiDAR)과 나무로 3D 도시를 만들고 그림자를 계산</div>
-  <div><b>2 · 온도 예측 ML</b>서울 S-DoT 센서 848개의 여름 데이터로 주변 형태에 따른 기온 차이를 학습</div>
-  <div><b>3 · 쿨루트</b>거리마다 체감온도 점수를 매겨 더위를 피하는 보행 경로를 탐색</div>
- </div>
-</section>
+    <!-- Explore-->
+    <section class="page-section bg-light" id="portfolio">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-heading text-uppercase">Explore</h2>
+                <h3 class="section-subheading text-muted">Two ways into the same question: where is it hottest, and how do we walk around it?</h3>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="portfolio-item">
+                        <a class="portfolio-link" href="/twin/seoul/">
+                            <div class="portfolio-hover"><div class="portfolio-hover-content"><i class="fas fa-cube fa-3x"></i></div></div>
+                            <img class="img-fluid" src="assets/img/seoul.jpg" alt="3D digital twin of Jongno, Seoul, coloured by felt temperature" />
+                        </a>
+                        <div class="portfolio-caption">
+                            <div class="portfolio-caption-heading">3D Twin &middot; Seoul</div>
+                            <div class="portfolio-caption-subheading text-muted">Jongno &middot; 7 Aug 2026 &middot; S-DoT sensors</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="portfolio-item">
+                        <a class="portfolio-link" href="/twin/madrid/">
+                            <div class="portfolio-hover"><div class="portfolio-hover-content"><i class="fas fa-cube fa-3x"></i></div></div>
+                            <img class="img-fluid" src="assets/img/madrid.jpg" alt="3D digital twin of central Madrid from LiDAR, coloured by felt temperature" />
+                        </a>
+                        <div class="portfolio-caption">
+                            <div class="portfolio-caption-heading">3D Twin &middot; Madrid</div>
+                            <div class="portfolio-caption-subheading text-muted">Sol &amp; Lavapi&eacute;s &middot; 10 Aug 2026 &middot; LiDAR</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-6 mb-4">
+                    <div class="portfolio-item">
+                        <a class="portfolio-link" href="/cool-route/">
+                            <div class="portfolio-hover"><div class="portfolio-hover-content"><i class="fas fa-route fa-3x"></i></div></div>
+                            <img class="img-fluid" src="assets/img/cool-route.jpg" alt="2D cool-route map of Jung-gu, Seoul" />
+                        </a>
+                        <div class="portfolio-caption">
+                            <div class="portfolio-caption-heading">Cool-Route Map</div>
+                            <div class="portfolio-caption-subheading text-muted">2D street map &middot; 3 sample trips per city</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center text-muted mt-2">Compare both cities side by side on the <a href="/twin/">digital twin overview</a>.</p>
+        </div>
+    </section>
 
-<footer>체감온도는 단순화한 복사 모델로 계산해 장소 간 비교에 적합합니다. 데이터: 서울 열린데이터광장(S-DoT),
-국가공간정보포털(GIS건물통합정보), IGN PNOA LiDAR, Ayuntamiento de Madrid, Open-Meteo,
-&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</footer>
-</main></body></html>
+    <!-- Approach-->
+    <section class="page-section" id="approach">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-heading text-uppercase">Approach</h2>
+                <h3 class="section-subheading text-muted">Three engineering parts, one pipeline from open data to a walking route.</h3>
+            </div>
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <span class="fa-stack fa-4x">
+                        <i class="fas fa-circle fa-stack-2x text-primary"></i>
+                        <i class="fas fa-city fa-stack-1x fa-inverse"></i>
+                    </span>
+                    <h4 class="my-3">Digital twin</h4>
+                    <p class="text-muted">Buildings and trees from open data become a 3D city at 2 m resolution. We trace the sun hour by hour to find
+                        every shadow, then compute how hot each spot feels (UTCI).</p>
+                </div>
+                <div class="col-md-4">
+                    <span class="fa-stack fa-4x">
+                        <i class="fas fa-circle fa-stack-2x text-primary"></i>
+                        <i class="fas fa-temperature-half fa-stack-1x fa-inverse"></i>
+                    </span>
+                    <h4 class="my-3">Temperature model</h4>
+                    <p class="text-muted">A machine-learning model trained on a summer of readings from Seoul's street sensors learns how the shape
+                        of a neighbourhood makes it warmer or cooler, and maps air temperature every 20 m.</p>
+                </div>
+                <div class="col-md-4">
+                    <span class="fa-stack fa-4x">
+                        <i class="fas fa-circle fa-stack-2x text-primary"></i>
+                        <i class="fas fa-person-walking fa-stack-1x fa-inverse"></i>
+                    </span>
+                    <h4 class="my-3">Cool route</h4>
+                    <p class="text-muted">Every street gets a heat score. The router trades a little extra distance for less heat exposure, and we
+                        compare it with the shortest route at 10:00, 13:00 and 16:00.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key numbers-->
+    <section class="page-section bg-light py-5">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-6 col-lg-3"><div class="stat">848</div><div class="stat-label">street sensors in the model, Seoul</div></div>
+                <div class="col-6 col-lg-3"><div class="stat">47 / 89</div><div class="stat-label">heat-wave days, summer 2026, Seoul</div></div>
+                <div class="col-6 col-lg-3"><div class="stat">&minus;1.4&nbsp;&deg;C</div><div class="stat-label">felt temperature on the cool route, Seoul 16:00</div></div>
+                <div class="col-6 col-lg-3"><div class="stat">2 cities</div><div class="stat-label">1.8 km &times; 1.8 km each, same method</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Findings-->
+    <section class="page-section" id="findings">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-heading text-uppercase">Findings</h2>
+                <h3 class="section-subheading text-muted">What the data and the twins show so far.</h3>
+            </div>
+            <ul class="timeline">
+                <li>
+                    <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/f-heat.jpg" alt="" /></div>
+                    <div class="timeline-panel">
+                        <div class="timeline-heading"><h4>Summer 2026</h4><h4 class="subheading">A long heat season</h4></div>
+                        <div class="timeline-body"><p class="text-muted">In Seoul's street-sensor data, 47 of 89 summer days reached a typical daily maximum of 33&nbsp;&deg;C or more.
+                            The hottest stretch was 3&ndash;7 August, the date we model.</p></div>
+                    </div>
+                </li>
+                <li class="timeline-inverted">
+                    <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/f-parks.jpg" alt="" /></div>
+                    <div class="timeline-panel">
+                        <div class="timeline-heading"><h4>Green space</h4><h4 class="subheading">Parks run cooler, most of all at night</h4></div>
+                        <div class="timeline-body"><p class="text-muted">Compared with the city median at the same hour, park sensors read 1.3&nbsp;&deg;C cooler on average and
+                            2.1&nbsp;&deg;C cooler at night. Traditional markets run 0.4&nbsp;&deg;C warmer.</p></div>
+                    </div>
+                </li>
+                <li>
+                    <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/f-form.jpg" alt="" /></div>
+                    <div class="timeline-panel">
+                        <div class="timeline-heading"><h4>Urban form</h4><h4 class="subheading">Buildings explain about a quarter</h4></div>
+                        <div class="timeline-body"><p class="text-muted">On sensors the model had never seen, building cover and volume alone explain about 24% of why some places
+                            run hotter (correlation 0.52). Trees and terrain are the next inputs to add.</p></div>
+                    </div>
+                </li>
+                <li class="timeline-inverted">
+                    <div class="timeline-image"><img class="rounded-circle img-fluid" src="assets/img/f-route.jpg" alt="" /></div>
+                    <div class="timeline-panel">
+                        <div class="timeline-heading"><h4>Cool routes</h4><h4 class="subheading">A few extra metres, less heat</h4></div>
+                        <div class="timeline-body"><p class="text-muted">Seoul: felt temperature down 1.4&nbsp;&deg;C for 5.7% more distance at 16:00.
+                            Madrid: down 0.9&nbsp;&deg;C for 5.6% more at 13:00; its narrow old-town streets are already shaded.</p></div>
+                    </div>
+                </li>
+                <li class="timeline-inverted">
+                    <div class="timeline-image"><h4>Same heat,<br />two<br />cities</h4></div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Data-->
+    <section class="page-section bg-light" id="data">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-heading text-uppercase">Data</h2>
+                <h3 class="section-subheading text-muted">Everything is open data. Felt temperature uses a simplified radiation model, so compare places rather than absolute values.</h3>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h4 class="mb-3">Seoul</h4>
+                    <ul class="data-list text-muted">
+                        <li>Buildings: GIS building integration data (national spatial portal), Aug 2026</li>
+                        <li>Street air temperature: S-DoT urban sensors, Seoul Open Data Plaza, Jun&ndash;Aug 2026</li>
+                        <li>Weather: Open-Meteo historical archive</li>
+                        <li>Trees and walking network: OpenStreetMap</li>
+                    </ul>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h4 class="mb-3">Madrid</h4>
+                    <ul class="data-list text-muted">
+                        <li>Buildings and trees: PNOA LiDAR 2024, IGN Spain</li>
+                        <li>Weather: Ayuntamiento de Madrid municipal weather network</li>
+                        <li>Walking network: OpenStreetMap</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer-->
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-4 text-lg-start">&copy; 2026 Team OnEvolution &middot; YEHS &times; BEST Engineering Sprint</div>
+                <div class="col-lg-4 my-3 my-lg-0">
+                    <a class="btn btn-dark btn-social mx-2" href="https://github.com/Gunhee-b/cool-route-map" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                </div>
+                <div class="col-lg-4 text-lg-end small">
+                    Map data &copy; <a class="link-dark" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &middot;
+                    Theme: <a class="link-dark" href="https://startbootstrap.com/theme/agency">Start Bootstrap Agency</a> (MIT)
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap core JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Theme JS (navbar shrink, scrollspy)-->
+    <script src="assets/js/scripts.js"></script>
+</body>
+</html>
