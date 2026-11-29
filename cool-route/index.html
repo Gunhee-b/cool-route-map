@@ -800,4 +800,8 @@ document.getElementById('c-madrid').addEventListener('click',()=>setCity('madrid
 document.getElementById('metric').addEventListener('change',drawStreets);
 setCity('seoul').catch(e=>{document.getElementById('trips').textContent='데이터를 불러오지 못했습니다: '+e.message});
 }
-</script></body></html>
+</script>
+<!-- Back to the project home page -->
+<a class="home-btn" href="/" aria-label="Back to the home page">&larr; Home</a>
+<style>.home-btn{position:fixed;left:16px;bottom:16px;z-index:1100;display:inline-flex;align-items:center;gap:6px;background:#e8552f;color:#fff !important;font:600 14px/1 Montserrat,system-ui,-apple-system,sans-serif;letter-spacing:.02em;padding:12px 18px;border-radius:999px;text-decoration:none !important;box-shadow:0 2px 10px rgba(0,0,0,.28);transition:background .15s,transform .15s}.home-btn:hover{background:#c4401f;transform:translateY(-1px)}</style>
+</body></html>
