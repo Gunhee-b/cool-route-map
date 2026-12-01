@@ -46,4 +46,4 @@ python3 -m http.server 8000
 | `/heat-map/` | Urban morphology, Landsat + Random Forest heat model, SHAP, feels-like maps | Raquel Triana |
 | `/twin/` | 3D digital twins of Seoul and Madrid, sensor temperature model | Gunhee Bae |
 | `/cool-route/` | 2D cool-route map | Stefan Modola |
-| `/solutions/` | Heat factors and social measures; pedestrian measures and route results | Jinseo Koo, Ahyun You |
+| `/solutions/` | Heat factors and social measures; pedestrian measures and route results | Ahyun You, Jinseo Koo |
